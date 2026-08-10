@@ -301,7 +301,38 @@ footer{border-top:1px solid var(--line);padding:60px 0 35px;background:#080909}
 <div class="toast" id="toast"></div>
 <script>
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
-function submitBooking(e){
+<script>
+function submitBooking(e) {
+  e.preventDefault();
+
+  const form = e.target;
+
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const bike = document.getElementById('bike').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+
+  const message =
+    `🚲 New Booking Request\n\n` +
+    `Name: ${name}\n` +
+    `Phone: ${phone}\n` +
+    `Bike: ${bike}\n` +
+    `Date: ${date}\n` +
+    `Time: ${time}`;
+
+  const whatsappNumber = '447417521159';
+
+  const whatsappLink =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappLink, '_blank');
+
+  form.reset();
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
   e.preventDefault();
   const toast=document.getElementById('toast');
   toast.textContent='Thanks — your booking request has been received.';

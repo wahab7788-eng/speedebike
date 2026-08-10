@@ -14,8 +14,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#050606;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{text-decoration:none;color:inherit<a href="https://wa.me/447123456789">
-  WhatsApp us: 07417 521159
+a{text-decoration:none;color:inherit<a href=
 </a>}
 button,input,select,textarea{font:inherit}
 img,svg{max-width:100%;display:block}
@@ -303,32 +302,8 @@ footer{border-top:1px solid var(--line);padding:60px 0 35px;background:#080909}
 <div class="toast" id="toast"></div>
 <script>
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
-<script>
-function submitBooking(e) {
-  e.preventDefault();
 
-  const form = e.target;
-
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  const bike = document.getElementById('bike').value;
-  const date = document.getElementById('date').value;
-  const time = document.getElementById('time').value;
-
-  const message =
-    `🚲 New Booking Request\n\n` +
-    `Name: ${name}\n` +
-    `Phone: ${phone}\n` +
-    `Bike: ${bike}\n` +
-    `Date: ${date}\n` +
-    `Time: ${time}`;
-
-  const whatsappNumber = '447417521159';
-
-  const whatsappLink =
-    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-  window.open(whatsappLink, '_blank');
+  
 
   form.reset();
 }
@@ -346,3 +321,37 @@ document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
+<script>
+function submitBooking(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const email = document.getElementById('email').value;
+  const service = document.getElementById('service').value;
+  const date = document.getElementById('date').value;
+  const bike = document.getElementById('bike').value;
+  const message = document.getElementById('message').value;
+
+  const whatsappNumber = '447417521159';
+
+  const bookingMessage =
+    `🚲 NEW BOOKING REQUEST\n\n` +
+    `Name: ${name}\n` +
+    `Phone: ${phone}\n` +
+    `Email: ${email}\n` +
+    `Service: ${service}\n` +
+    `Preferred date: ${date || 'Not specified'}\n` +
+    `Bike: ${bike || 'Not specified'}\n` +
+    `Message: ${message || 'None'}`;
+
+  const whatsappLink =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(bookingMessage)}`;
+
+  window.open(whatsappLink, '_blank');
+
+  e.target.reset();
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
